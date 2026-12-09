@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.local
+dist/
+build/
+coverage/
+.mongodb-data/
+server/uploads/
+*.log
+.DS_Store
