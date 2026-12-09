@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "TeamUp API v1 (PS 10)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "REST API collection for TeamUp — Hackathon Teammate Matching"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "eventId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aman@demo.com\",\n  \"password\": \"Builder@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New Builder\",\n  \"email\": \"new@demo.com\",\n  \"password\": \"Pass@123\",\n  \"role\": \"BUILDER\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Profile - Get Me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/profile/me",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "Events - List",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/events?page=1&limit=20",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "Deck - Get Ranked Candidates",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/events/{{eventId}}/deck",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "Swipe - LIKE/PASS/SUPER",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/events/{{eventId}}/swipes",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetType\": \"USER\",\n  \"targetId\": \"<userId>\",\n  \"action\": \"LIKE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Matches - List",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/matches",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "Teams - Create",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/teams",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"name\": \"ChaiOps\",\n  \"maxSize\": 4,\n  \"openRoles\": [\"DESIGN\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "Organiser - Event Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/org/events/{{eventId}}/stats",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "Organiser - Export CSV",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/org/events/{{eventId}}/export.csv",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    },
+    {
+      "name": "Admin - Reports Queue",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/reports",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+      }
+    }
+  ]
+}
