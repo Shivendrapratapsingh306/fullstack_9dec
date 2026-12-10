@@ -2,7 +2,7 @@
 
 TeamUp is a full-stack MERN + Socket.io web application that helps hackathon participants discover complementary teammates, match mutually, chat in real time, and form balanced teams with strict capacity and safety guarantees.
 
----
+Live Demo ->https://teamup-sigma-rouge.vercel.app/
 
 ## Key Features
 - **Authentication & RBAC**: JWT + `httpOnly` cookie authentication (`BUILDER`, `ORGANISER`, `ADMIN`), bcryptjs password hashing, organiser approval workflow, and banned-user enforcement.
